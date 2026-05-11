@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+@layer base {
+    body {
+        @apply bg-japanese-white text-japanese-black font-sans selection:bg-japanese-red selection:text-white;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-serif font-medium tracking-tight;
+    }
+}
+
+@layer components {
+    .tech-border {
+        @apply relative border border-gray-200/50;
+    }
+
+    .tech-border::before, .tech-border::after {
+        content: '';
+        @apply absolute w-2 h-2 border-japanese-red;
+    }
+
+    .tech-border::before {
+        @apply top-0 left-0 border-t border-l;
+    }
+
+    .tech-border::after {
+        @apply bottom-0 right-0 border-b border-r;
+    }
+
+    .glitch-hover:hover {
+        animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    }
+
+    @keyframes glitch-skew {
+        0% { transform: skew(0deg); }
+        20% { transform: skew(3deg); }
+        40% { transform: skew(-3deg); }
+        60% { transform: skew(1deg); }
+        80% { transform: skew(-1deg); }
+        100% { transform: skew(0deg); }
+    }
+
+    .glow-red {
+        text-shadow: 0 0 10px rgba(225, 6, 0, 0.3);
+    }
+
+    .scanning-line {
+        @apply absolute left-0 w-full h-px bg-japanese-red/20 pointer-events-none;
+        animation: scanning 4s linear infinite;
+    }
+
+    @keyframes scanning {
+        0% { top: 0; }
+        100% { top: 100%; }
+    }
+
+    .data-readout {
+        @apply font-mono text-[8px] uppercase tracking-widest text-gray-400;
+    }
+}
