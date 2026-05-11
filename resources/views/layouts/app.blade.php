@@ -3,13 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>G-PRATAMA // UI/UX DESIGNER</title>
+    <title>Gilang Yoga Pratama | UI/UX Designer</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     
     <script>
@@ -22,7 +24,7 @@
                         'cyber-green': '#00FF41',
                     },
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
+                        sans: ['Outfit', 'Noto Sans JP', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
@@ -119,6 +121,9 @@
         scrolled: false, 
         currentLang: 'EN',
         mobileMenuOpen: false,
+        showProfile: false,
+        showResumeOptions: false,
+        zoomLevel: 1,
         init() {
             let interval = setInterval(() => {
                 this.progress += Math.floor(Math.random() * 5) + 2;
@@ -219,7 +224,47 @@
                 ticket_status: 'Access_Status',
                 ticket_granted: 'GRANTED',
                 btn_download_pass: 'DOWNLOAD_PASS',
-                btn_close_interface: 'CLOSE_INTERFACE'
+                btn_close_interface: 'CLOSE_INTERFACE',
+                btn_profile: 'SYSTEM_PROFILE',
+                profile_title: 'INDIVIDUAL_DATA_REPORT',
+                profile_subtitle: 'BIOMETRIC & PROFESSIONAL CLEARANCE',
+                btn_download_profile: 'EXPORT_PDF',
+                btn_close_profile: 'EXIT_REPORT',
+                label_bio: '01_CORE_BIOGRAPHY',
+                label_skills: '02_SKILLS_MATRIX',
+                label_achievements: '03_ACHIEVEMENTS',
+                label_exp: '04_DEPLOYMENT_HISTORY',
+                label_certs: '05_VALIDATED_CERTIFICATIONS',
+                label_projects: '06_PROJECT_INVENTORY',
+                label_tech: 'TECHNICAL_SPECIFICATIONS',
+                label_report_no: 'REPORT NO.',
+                label_reg_id: 'REGISTRATION ID',
+                label_reg_date: 'REGISTRATION DATE',
+                label_initial_clearance: 'INITIAL CLEARANCE',
+                label_approval_code: 'APPROVAL CODE',
+                label_owner_name: 'NAME OF OWNER',
+                label_designation: 'PRIMARY DESIGNATION',
+                label_address: 'ADDRESS OF OWNER',
+                label_period: 'PERIOD',
+                label_status: 'STATUS',
+                label_verified_asset: 'VERIFIED ASSET REPOSITORY',
+                label_annex: 'ANNEX_A',
+                label_footnote: 'REPORT_FOOTNOTE',
+                label_auth_signature: 'AUTHORIZED SIGNATURE',
+                label_address_val: 'TANGERANG, BANTEN, INDONESIA // COORDINATES: 6.1783° S, 106.6319° E',
+                label_individual_profile: 'Individual Profile',
+                label_recovery_id: 'RECOVERY_ID',
+                label_scan: 'SCAN_FOR_DECRYPTION',
+                label_node: 'NODE_CLEARANCE_A1',
+                label_checksum: 'CHECKSUM',
+                label_timestamp: 'TIMESTAMP',
+                label_ministry: 'MINISTRY_OF_DESIGN',
+                label_record: 'RECORD_STREAM_LATEST',
+                label_project_assets: 'PROJECT_ASSETS',
+                label_doc_ref: 'DOC_REFERENCE',
+                label_pending: 'PENDING_VERIFICATION',
+                label_footnote_text: 'THE INDIVIDUAL IDENTIFIED AS GILANG YOGA PRATAMA HAS SUCCESSFULLY COMPLETED THE ASSET CLEARANCE PROTOCOL. ALL DIGITAL ENTITIES LISTED IN THIS REPOSITORY HAVE BEEN VERIFIED FOR ARCHITECTURAL INTEGRITY AND USER-CENTRIC ALIGNMENT.',
+                label_disclaimer: 'The information contained is matched against the Ministry\'s database and approved.'
             },
             ID: {
                 hero_title: 'UI/UX',
@@ -300,7 +345,47 @@
                 ticket_status: 'Status_Akses',
                 ticket_granted: 'DIIZINKAN',
                 btn_download_pass: 'UNDUH_PAS',
-                btn_close_interface: 'TUTUP_ANTARMUKA'
+                btn_close_interface: 'TUTUP_ANTARMUKA',
+                btn_profile: 'PROFIL_SISTEM',
+                profile_title: 'LAPORAN_DATA_INDIVIDU',
+                profile_subtitle: 'KLERENS_BIOMETRIK & PROFESIONAL',
+                btn_download_profile: 'EKSPOR_PDF',
+                btn_close_profile: 'KELUAR_LAPORAN',
+                label_bio: '01_BIOGRAFI_UTAMA',
+                label_skills: '02_MATRIKS_KEMAMPUAN',
+                label_achievements: '03_PENCAPAIAN',
+                label_exp: '04_RIWAYAT_PENEMPATAN',
+                label_certs: '05_SERTIFIKASI_TERVALIDASI',
+                label_projects: '06_INVENTARIS_PROYEK',
+                label_tech: 'SPESIFIKASI_TEKNIS',
+                label_report_no: 'NOMOR LAPORAN',
+                label_reg_id: 'ID REGISTRASI',
+                label_reg_date: 'TANGGAL REGISTRASI',
+                label_initial_clearance: 'KLERENS AWAL',
+                label_approval_code: 'KODE PERSETUJUAN',
+                label_owner_name: 'NAMA PEMILIK',
+                label_designation: 'PENETAPAN UTAMA',
+                label_address: 'ALAMAT PEMILIK',
+                label_period: 'PERIODE',
+                label_status: 'STATUS',
+                label_verified_asset: 'REPOSITORI ASET TERVERIFIKASI',
+                label_annex: 'LAMPIRAN_A',
+                label_footnote: 'CATATAN_LAPORAN',
+                label_auth_signature: 'TANDA TANGAN OTORITAS',
+                label_address_val: 'TANGERANG, BANTEN, INDONESIA // KOORDINAT: 6.1783° S, 106.6319° E',
+                label_individual_profile: 'Profil Individu',
+                label_recovery_id: 'ID_PEMULIHAN',
+                label_scan: 'PINDAI_DEKRIPSI',
+                label_node: 'IZIN_NODE_A1',
+                label_checksum: 'CHECKSUM',
+                label_timestamp: 'TIMESTAMP',
+                label_ministry: 'KEMENTERIAN_DESAIN',
+                label_record: 'REKAMAN_TERBARU',
+                label_project_assets: 'ASET_PROYEK',
+                label_doc_ref: 'REFERENSI_DOK',
+                label_pending: 'MENUNGGU_VERIFIKASI',
+                label_footnote_text: 'INDIVIDU YANG TERIDENTIFIKASI SEBAGAI GILANG YOGA PRATAMA TELAH BERHASIL MENYELESAIKAN PROTOKOL KLERENS ASET. SEMUA ENTITAS DIGITAL YANG TERCANTUM DALAM REPOSITORI INI TELAH DIVERIFIKASI UNTUK INTEGRITAS ARSITEKTUR DAN KESELARASAN YANG BERPUSAT PADA PENGGUNA.',
+                label_disclaimer: 'Informasi yang tercantum dicocokkan dengan database Kementerian dan disetujui.'
             },
             JP: {
                 hero_title: 'UI/UX',
@@ -381,7 +466,47 @@
                 ticket_status: 'アクセスステータス',
                 ticket_granted: '承認済み',
                 btn_download_pass: 'パスをダウンロード',
-                btn_close_interface: 'インターフェースを閉じる'
+                btn_close_interface: 'インターフェースを閉じる',
+                btn_profile: 'システムプロファイル',
+                profile_title: '個人データレポート',
+                profile_subtitle: '生体認証および専門家承認',
+                btn_download_profile: 'PDFエクスポート',
+                btn_close_profile: 'レポートを閉じる',
+                label_bio: '01_主要経歴',
+                label_skills: '02_スキルマトリックス',
+                label_achievements: '03_実績',
+                label_address_val: 'インドネシア、バンテン、タンゲラン // 座標: 6.1783° S, 106.6319° E',
+                label_exp: '04_配属履歴',
+                label_certs: '05_検証済み資格',
+                label_projects: '06_プロジェクト目録',
+                label_tech: '技術仕様',
+                label_report_no: '報告番号',
+                label_reg_id: '登録番号',
+                label_reg_date: '登録年月日',
+                label_initial_clearance: '初度承認年月',
+                label_approval_code: '承認番号',
+                label_owner_name: '所有者の氏名又は名称',
+                label_designation: '専門指定',
+                label_address: '所有者の住所',
+                label_period: '期間',
+                label_status: '状態',
+                label_verified_asset: '承認済みアセットリポジトリ',
+                label_annex: '付録_A',
+                label_footnote: '報告書備考',
+                label_auth_signature: '承認署名',
+                label_individual_profile: '個人承認証明書',
+                label_recovery_id: '登録識別番号',
+                label_scan: '復号化スキャン',
+                label_node: 'ノード承認_A1',
+                label_checksum: 'チェックサム',
+                label_timestamp: 'タイムスタンプ',
+                label_ministry: 'デザイン省',
+                label_record: '最新記録ストリーム',
+                label_project_assets: 'プロジェクト資産',
+                label_doc_ref: 'ドキュメント参照',
+                label_pending: '検証待ち',
+                label_footnote_text: 'ギラン・ヨガ・プラタマとして特定された個人は、アセット承認プロトコルを正常に完了しました。このリポジトリにリストされているすべてのデジタルエンティティは、アーキテクチャの整合性とユーザー中心のアラインメントについて検証されています。',
+                label_disclaimer: '記載されている事項は、当省のデータベースと照合され、承認されました。'
             }
         },
         t(key) {

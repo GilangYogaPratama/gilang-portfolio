@@ -97,8 +97,9 @@
 
                     <!-- Pill Buttons -->
                     <div class="flex flex-wrap gap-6 mt-12" data-aos="fade-up" data-aos-delay="300">
-                        <a href="https://drive.google.com/file/d/1GvGJ2IX4y0QqjvpSk4CV2KIsb4a6qY8F/view?usp=sharing" target="_blank" class="px-8 py-3 rounded-sm border-2 border-japanese-black font-mono text-xs uppercase tracking-widest hover:bg-japanese-black hover:text-white transition-all tech-border" x-text="t('btn_resume')"></a>
+                        <button @click="showResumeOptions = true" class="px-8 py-3 rounded-sm border-2 border-japanese-black font-mono text-xs uppercase tracking-widest hover:bg-japanese-black hover:text-white transition-all tech-border" x-text="t('btn_resume')"></button>
                         <a href="#contact" class="px-8 py-3 rounded-sm bg-japanese-red text-white font-mono text-xs uppercase tracking-widest hover:bg-japanese-red/80 transition-all shadow-lg shadow-japanese-red/20" x-text="t('btn_connect')"></a>
+                        <button @click="showProfile = true" class="px-8 py-3 rounded-sm border-2 border-japanese-red text-japanese-red font-mono text-xs uppercase tracking-widest hover:bg-japanese-red hover:text-white transition-all tech-border" x-text="t('btn_profile')"></button>
                     </div>
                     
                     <!-- Quick Info -->
@@ -389,9 +390,9 @@
                             <h3 class="text-3xl font-black uppercase tracking-tighter" x-text="parseT({{ Js::from($project->getTranslations('title')) }})">{{ $project->title }}</h3>
                             <p class="text-gray-500 text-xs mt-3 line-clamp-2 font-medium leading-relaxed" x-text="parseT({{ Js::from($project->getTranslations('description')) }})">{{ $project->description }}</p>
                         </div>
-                        <div class="w-12 h-12 flex items-center justify-center border border-gray-200 group-hover:border-japanese-red group-hover:text-japanese-red transition-all">
+                        <a href="{{ $project->project_url }}" target="_blank" class="w-12 h-12 flex items-center justify-center border border-gray-200 group-hover:border-japanese-red group-hover:text-japanese-red transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 @endforeach
@@ -500,141 +501,138 @@
                                 <span x-text="t('uploading')"></span>
                             </span>
                         </button>
-                    </form>
-
-                    <!-- Professional Sci-Fi Mission Pass Modal -->
-                    <div x-show="success" 
-                         x-transition:enter="transition ease-out duration-500"
-                         x-transition:enter-start="opacity-0 scale-95"
-                         x-transition:enter-end="opacity-100 scale-100"
-                         class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 bg-japanese-black/95 backdrop-blur-xl"
-                         style="display: none;">
-                        
-                        <div class="max-w-4xl w-full">
-                            <!-- Top Modal Toolbar (Language Switcher) -->
-                            <div class="flex justify-between items-center mb-8 bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
-                                <div class="flex items-center space-x-6">
-                                    <div class="flex items-center space-x-2">
-                                        <span class="w-1.5 h-1.5 bg-cyber-green rounded-full animate-pulse"></span>
-                                        <span class="font-mono text-[10px] text-white/40 uppercase tracking-[0.3em]">SECURE_UPLINK</span>
+                    <                    <!-- Professional Sci-Fi Mission Pass Modal -->
+                    <template x-teleport="body">
+                        <div x-show="success" 
+                             x-transition:enter="transition ease-out duration-500"
+                             x-transition:enter-start="opacity-0 scale-95"
+                             x-transition:enter-end="opacity-100 scale-100"
+                             class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 bg-japanese-black/98 backdrop-blur-xl"
+                             style="display: none;">
+                            
+                            <div class="max-w-4xl w-full">
+                                <!-- Top Modal Toolbar (Language Switcher) -->
+                                <div class="flex justify-between items-center mb-8 bg-white/5 border border-white/10 p-4 backdrop-blur-sm">
+                                    <div class="flex items-center space-x-6">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="w-1.5 h-1.5 bg-cyber-green rounded-full animate-pulse"></span>
+                                            <span class="font-mono text-[10px] text-white/40 uppercase tracking-[0.3em]">SECURE_UPLINK</span>
+                                        </div>
+                                        <div class="h-4 w-px bg-white/10"></div>
+                                        <div class="flex space-x-4">
+                                            <template x-for="lang in ['EN', 'ID', 'JP']">
+                                                <button 
+                                                    @click="$dispatch('change-lang', lang)"
+                                                    :class="{ 'text-japanese-red font-bold underline': currentLang === lang, 'text-white/40': currentLang !== lang }"
+                                                    class="text-[10px] font-mono hover:text-white transition-colors"
+                                                    x-text="lang"
+                                                ></button>
+                                            </template>
+                                        </div>
                                     </div>
-                                    <div class="h-4 w-px bg-white/10"></div>
-                                    <div class="flex space-x-4">
-                                        <template x-for="lang in ['EN', 'ID', 'JP']">
-                                            <button 
-                                                @click="$dispatch('change-lang', lang)"
-                                                :class="{ 'text-japanese-red font-bold underline': currentLang === lang, 'text-white/40': currentLang !== lang }"
-                                                class="text-[10px] font-mono hover:text-white transition-colors"
-                                                x-text="lang"
-                                            ></button>
-                                        </template>
-                                    </div>
-                                </div>
-                                <button @click="success = false" class="text-white/40 hover:text-japanese-red transition-colors p-2">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                </button>
-                            </div>
-
-                            <!-- Ticket Container -->
-                            <div id="mission-ticket" class="bg-white border-[1px] border-gray-200 relative overflow-hidden flex flex-col md:flex-row shadow-[0_40px_80px_-15px_rgba(0,0,0,0.5)]">
-                                <!-- Background Logo (20% Opacity) -->
-                                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none z-0">
-                                    <img src="{{ asset('images/logo.png') }}" class="w-[500px] h-[500px] object-contain">
+                                    <button @click="success = false" class="text-white/40 hover:text-japanese-red transition-colors p-2">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    </button>
                                 </div>
 
-                                <!-- HUD Accents -->
-                                <div class="absolute top-0 left-0 w-full h-1.5 bg-japanese-red z-20"></div>
-                                
-                                <!-- Main Part -->
-                                <div class="flex-grow p-12 border-b-2 md:border-b-0 md:border-r-2 border-dashed border-gray-100 relative z-10">
-                                    <!-- Sci-Fi Header -->
-                                    <div class="flex justify-between items-start mb-16">
-                                        <div class="flex items-center space-x-5">
-                                            <div class="w-14 h-14 bg-japanese-red flex items-center justify-center tech-border">
-                                                <img src="{{ asset('images/logo.png') }}" class="w-8 h-8 object-contain brightness-0 invert">
-                                            </div>
-                                            <div>
-                                                <p class="font-mono text-[8px] text-japanese-red tracking-[0.6em] mb-1 uppercase font-bold" x-text="t('hero_protocol')"></p>
-                                                <h2 class="text-3xl font-black text-japanese-black uppercase tracking-tighter leading-none" x-text="t('ticket_mission_title')"></h2>
-                                            </div>
-                                        </div>
-                                        <div class="text-right">
-                                            <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest mb-1" x-text="t('ticket_issue_date')"></p>
-                                            <p class="font-mono text-xs text-japanese-black font-bold">{{ date('d_M_Y') }}</p>
-                                        </div>
+                                <!-- Ticket Container -->
+                                <div id="mission-ticket" class="bg-white border-[1px] border-gray-200 relative overflow-hidden flex flex-col md:flex-row shadow-[0_40px_80px_-15px_rgba(0,0,0,0.5)]">
+                                    <!-- Background Logo (20% Opacity) -->
+                                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none z-0">
+                                        <img src="{{ asset('images/logo.png') }}" class="w-[500px] h-[500px] object-contain">
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-16 mb-16">
-                                        <div class="space-y-2">
-                                            <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_passenger')"></p>
-                                            <div>
-                                                <p class="text-xl font-black text-japanese-black uppercase tracking-tight leading-tight" x-text="formData.name"></p>
-                                                <p class="font-mono text-[10px] text-gray-400 mt-1" x-text="formData.email"></p>
-                                            </div>
-                                        </div>
-                                        <div class="space-y-2">
-                                            <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_destination')"></p>
-                                            <div>
-                                                <p class="text-xl font-black text-japanese-black uppercase tracking-tight leading-tight">GILANG YOGA P.</p>
-                                                <p class="font-mono text-[10px] text-gray-400 mt-1">gilangy538@gmail.com</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="space-y-3">
-                                        <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_payload')"></p>
-                                        <div class="bg-gray-50/80 backdrop-blur-sm p-6 border border-gray-100 relative group">
-                                            <p class="text-xs text-japanese-black leading-relaxed font-mono italic" x-text="'&quot;' + formData.message + '&quot;'"></p>
-                                            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gray-200 group-hover:border-japanese-red transition-colors"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Stub Part -->
-                                <div class="md:w-80 p-12 bg-gray-50/50 backdrop-blur-sm flex flex-col justify-between items-center text-center relative overflow-hidden z-10">
-                                    <div class="w-full">
-                                        <p class="font-mono text-[8px] text-cyber-green uppercase tracking-widest mb-8 font-bold" x-text="t('ticket_auth')"></p>
-                                        
-                                        <!-- Dynamic QR Code -->
-                                        <div class="w-36 h-36 mx-auto bg-white p-3 border border-gray-200 mb-8 relative group">
-                                            <img :src="`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${window.location.origin}`" class="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700">
-                                            <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-japanese-red opacity-0 group-hover:opacity-100 transition-all"></div>
-                                            <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-japanese-red opacity-0 group-hover:opacity-100 transition-all"></div>
-                                        </div>
-                                        
-                                        <p class="font-mono text-[10px] text-japanese-black font-black uppercase tracking-[0.4em]">VERIFIED_PASS</p>
-                                        <div class="mt-3 flex justify-center space-x-1.5">
-                                            <span class="w-1.5 h-1.5 bg-cyber-green rounded-full"></span>
-                                            <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
-                                            <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
-                                        </div>
-                                    </div>
+                                    <!-- HUD Accents -->
+                                    <div class="absolute top-0 left-0 w-full h-1.5 bg-japanese-red z-20"></div>
                                     
-                                    <div class="w-full pt-8 border-t border-gray-200/50">
-                                        <p class="font-mono text-[8px] text-gray-400 uppercase tracking-[0.3em] mb-2" x-text="t('ticket_status')"></p>
-                                        <p class="text-3xl font-black text-cyber-green tracking-tighter" x-text="t('ticket_granted')"></p>
+                                    <!-- Main Part -->
+                                    <div class="flex-grow p-12 border-b-2 md:border-b-0 md:border-r-2 border-dashed border-gray-100 relative z-10">
+                                        <!-- Sci-Fi Header -->
+                                        <div class="flex justify-between items-start mb-16">
+                                            <div class="flex items-center space-x-5">
+                                                <div class="w-14 h-14 bg-japanese-red flex items-center justify-center tech-border">
+                                                    <img src="{{ asset('images/logo.png') }}" class="w-8 h-8 object-contain brightness-0 invert">
+                                                </div>
+                                                <div>
+                                                    <p class="font-mono text-[8px] text-japanese-red tracking-[0.6em] mb-1 uppercase font-bold" x-text="t('hero_protocol')"></p>
+                                                    <h2 class="text-3xl font-black text-japanese-black uppercase tracking-tighter leading-none" x-text="t('ticket_mission_title')"></h2>
+                                                </div>
+                                            </div>
+                                            <div class="text-right">
+                                                <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest mb-1" x-text="t('ticket_issue_date')"></p>
+                                                <p class="font-mono text-xs text-japanese-black font-bold">{{ date('d_M_Y') }}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="grid grid-cols-2 gap-16 mb-16">
+                                            <div class="space-y-2">
+                                                <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_passenger')"></p>
+                                                <div>
+                                                    <p class="text-xl font-black text-japanese-black uppercase tracking-tight leading-tight" x-text="formData.name"></p>
+                                                    <p class="font-mono text-[10px] text-gray-400 mt-1" x-text="formData.email"></p>
+                                                </div>
+                                            </div>
+                                            <div class="space-y-2">
+                                                <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_destination')"></p>
+                                                <div>
+                                                    <p class="text-xl font-black text-japanese-black uppercase tracking-tight leading-tight">GILANG YOGA P.</p>
+                                                    <p class="font-mono text-[10px] text-gray-400 mt-1">gilangy538@gmail.com</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="space-y-3">
+                                            <p class="font-mono text-[8px] text-gray-400 uppercase tracking-widest border-l-2 border-japanese-red pl-3" x-text="t('ticket_payload')"></p>
+                                            <div class="bg-gray-50/80 backdrop-blur-sm p-6 border border-gray-100 relative group">
+                                                <p class="text-xs text-japanese-black leading-relaxed font-mono italic" x-text="'&quot;' + formData.message + '&quot;'"></p>
+                                                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gray-200 group-hover:border-japanese-red transition-colors"></div>
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    <!-- Decorative Perforation -->
-                                    <div class="absolute top-0 left-0 w-5 h-full bg-[radial-gradient(circle_at_center,#ffffff_5px,transparent_5px)] bg-[length:100%_24px] -translate-x-1/2"></div>
-                                </div>
-                            </div>
+                                    <!-- Stub Part -->
+                                    <div class="md:w-80 p-12 bg-gray-50/50 backdrop-blur-sm flex flex-col justify-between items-center text-center relative overflow-hidden z-10">
+                                        <div class="w-full">
+                                            <p class="font-mono text-[8px] text-cyber-green uppercase tracking-widest mb-8 font-bold" x-text="t('ticket_auth')"></p>
+                                            
+                                            <!-- Dynamic QR Code -->
+                                            <div class="w-36 h-36 mx-auto bg-white p-3 border border-gray-200 mb-8 relative group">
+                                                <img :src="`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${window.location.origin}`" class="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700">
+                                                <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-japanese-red opacity-0 group-hover:opacity-100 transition-all"></div>
+                                                <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-japanese-red opacity-0 group-hover:opacity-100 transition-all"></div>
+                                            </div>
+                                            
+                                            <p class="font-mono text-[10px] text-japanese-black font-black uppercase tracking-[0.4em]">VERIFIED_PASS</p>
+                                            <div class="mt-3 flex justify-center space-x-1.5">
+                                                <span class="w-1.5 h-1.5 bg-cyber-green rounded-full"></span>
+                                                <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
+                                                <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="w-full pt-8 border-t border-gray-200/50">
+                                            <p class="font-mono text-[8px] text-gray-400 uppercase tracking-[0.3em] mb-2" x-text="t('ticket_status')"></p>
+                                            <p class="text-3xl font-black text-cyber-green tracking-tighter" x-text="t('ticket_granted')"></p>
+                                        </div>
 
-                            <!-- Action Buttons -->
-                            <div class="mt-12 flex flex-col md:flex-row gap-6 justify-center">
-                                <button @click="downloadTicket()" class="px-12 py-5 bg-japanese-red text-white font-mono text-xs font-black uppercase tracking-[0.4em] hover:bg-japanese-black transition-all flex items-center shadow-2xl group">
-                                    <svg class="w-4 h-4 mr-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                    <span x-text="t('btn_download_pass')"></span>
-                                </button>
-                                <button @click="success = false" class="px-12 py-5 border border-white/20 text-white/60 font-mono text-xs uppercase tracking-[0.4em] hover:border-japanese-red hover:text-white transition-all backdrop-blur-sm">
-                                    <span x-text="t('btn_close_interface')"></span>
-                                </button>
+                                        <!-- Decorative Perforation -->
+                                        <div class="absolute top-0 left-0 w-5 h-full bg-[radial-gradient(circle_at_center,#ffffff_5px,transparent_5px)] bg-[length:100%_24px] -translate-x-1/2"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="mt-12 flex flex-col md:flex-row gap-6 justify-center">
+                                    <button @click="downloadTicket()" class="px-12 py-5 bg-japanese-red text-white font-mono text-xs font-black uppercase tracking-[0.4em] hover:bg-japanese-black transition-all flex items-center shadow-2xl group">
+                                        <svg class="w-4 h-4 mr-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                        <span x-text="t('btn_download_pass')"></span>
+                                    </button>
+                                    <button @click="success = false" class="px-12 py-5 border border-white/20 text-white/60 font-mono text-xs uppercase tracking-[0.4em] hover:border-japanese-red hover:text-white transition-all backdrop-blur-sm">
+                                        <span x-text="t('btn_close_interface')"></span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                </div>
-                </div>
+                    </template>  </div>
                 </div>
             </div>
         </div>
@@ -664,4 +662,505 @@
     </section>
 
     </div>
+
+
+    <!-- Resume Options Modal -->
+    <template x-teleport="body">
+        <div x-show="showResumeOptions" 
+             x-cloak
+             class="fixed inset-0 z-[200] bg-japanese-black/95 backdrop-blur-md flex items-center justify-center p-4"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            
+            <div class="w-full max-w-md bg-white tech-border p-8 relative" @click.away="showResumeOptions = false">
+                <!-- Close Button -->
+                <button @click="showResumeOptions = false" class="absolute top-4 right-4 text-gray-400 hover:text-japanese-red transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+
+                <div class="mb-8">
+                    <span class="data-readout text-japanese-red block mb-1">REQ_ACCESS: RESUME_P01</span>
+                    <h3 class="text-3xl font-black uppercase tracking-tighter text-japanese-black">Select Version</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- English Version -->
+                    <a href="https://drive.google.com/file/d/1Ft7raBa5YMtjU_iDsn0DPqJ7UhP8wvgn/view?usp=sharing" 
+                       target="_blank" 
+                       class="group flex items-center justify-between p-4 border border-gray-100 hover:border-japanese-red bg-gray-50 hover:bg-japanese-red transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <span class="font-mono text-xs text-gray-400 group-hover:text-white/60">01_</span>
+                            <span class="font-black uppercase tracking-widest text-sm group-hover:text-white">English Version</span>
+                        </div>
+                        <svg class="w-5 h-5 text-japanese-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M7 10l5 5m0 0l5-5m-5 5V3"></path></svg>
+                    </a>
+
+                    <!-- Indonesian Version -->
+                    <a href="https://drive.google.com/file/d/1QnNa4dl7oegzZ5pYAZca3xSBJMG8bB3c/view?usp=sharing" 
+                       target="_blank" 
+                       class="group flex items-center justify-between p-4 border border-gray-100 hover:border-japanese-red bg-gray-50 hover:bg-japanese-red transition-all duration-300">
+                        <div class="flex items-center space-x-4">
+                            <span class="font-mono text-xs text-gray-400 group-hover:text-white/60">02_</span>
+                            <span class="font-black uppercase tracking-widest text-sm group-hover:text-white">Bahasa Indonesia</span>
+                        </div>
+                        <svg class="w-5 h-5 text-japanese-red group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M7 10l5 5m0 0l5-5m-5 5V3"></path></svg>
+                    </a>
+
+                    <!-- Japanese Version (In Development) -->
+                    <div class="group flex items-center justify-between p-4 border border-gray-100 bg-gray-50/50 opacity-60 cursor-not-allowed">
+                        <div class="flex items-center space-x-4">
+                            <span class="font-mono text-xs text-gray-400">03_</span>
+                            <div>
+                                <span class="font-black uppercase tracking-widest text-sm text-japanese-black">日本語版</span>
+                                <span class="block text-[8px] font-mono text-japanese-red mt-0.5 tracking-widest uppercase">Under Development</span>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100">
+                    <span class="text-[8px] font-mono text-gray-400 uppercase tracking-[0.4em]">SYSTEM_STABLE // READY_FOR_TRANSFER</span>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!-- Profile Document Modal -->
+    <template x-teleport="body">
+        <div x-show="showProfile" 
+             x-cloak
+             class="fixed inset-0 z-[150] bg-japanese-black/98 backdrop-blur-3xl flex items-center justify-center p-2 md:p-6"
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 scale-90"
+             x-transition:enter-end="opacity-100 scale-100"
+             x-transition:leave="transition ease-in duration-300"
+             x-transition:leave-start="opacity-100 scale-100"
+             x-transition:leave-end="opacity-0 scale-90">
+            <div class="w-full max-w-6xl h-full flex flex-col relative">
+                <!-- Modal Header / Controls -->
+                <div class="bg-[#111111] px-6 py-4 flex justify-between items-center shrink-0 border border-white/10 rounded-t-sm">
+                    <div class="flex items-center space-x-6">
+                        <div class="flex bg-white/5 p-1 rounded-sm border border-white/10">
+                            <template x-for="lang in ['EN', 'ID', 'JP']">
+                                <button @click="currentLang = lang" 
+                                        :class="currentLang === lang ? 'bg-japanese-red text-white' : 'text-white/40 hover:text-white'"
+                                        class="px-4 py-2 font-mono text-[9px] transition-all uppercase tracking-widest"
+                                        x-text="lang"></button>
+                            </template>
+                        </div>
+                        <div class="hidden lg:block border-l border-white/10 pl-6">
+                            <h4 class="text-white font-serif text-[10px] tracking-[0.2em] uppercase opacity-60" x-text="t('profile_title')"></h4>
+                        </div>
+                        <!-- Zoom Controls -->
+                        <div class="flex items-center bg-white/5 p-0.5 rounded-sm border border-white/10 ml-4">
+                            <button @click="zoomLevel = Math.max(0.5, zoomLevel - 0.1)" class="p-1.5 text-white/40 hover:text-white transition-all hover:bg-white/5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg>
+                            </button>
+                            <span class="px-2 text-[8px] font-mono text-white/60 min-w-[45px] text-center" x-text="Math.round(zoomLevel * 100) + '%'"></span>
+                            <button @click="zoomLevel = Math.min(2, zoomLevel + 0.1)" class="p-1.5 text-white/40 hover:text-white transition-all hover:bg-white/5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </button>
+                            <button @click="zoomLevel = 1" class="ml-1 p-1.5 text-[8px] font-mono text-japanese-red hover:text-white transition-all uppercase border-l border-white/10">Reset</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <!-- PNG Export Button -->
+                        <button @click="downloadProfilePNG()" class="px-4 py-2.5 bg-white/5 border border-white/10 text-white font-mono text-[9px] tracking-widest hover:bg-white/10 transition-all flex items-center shadow-lg">
+                            <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M7 10l5 5m0 0l5-5m-5 5V3"></path></svg>
+                            <span>PNG</span>
+                        </button>
+                        <!-- PDF Export Button -->
+                        <button @click="downloadProfilePDF()" class="px-6 py-2.5 bg-japanese-red text-white font-mono text-[9px] tracking-widest hover:bg-japanese-red/90 transition-all flex items-center shadow-lg">
+                            <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>PDF</span>
+                        </button>
+                        <button @click="showProfile = false" class="p-2 text-white/40 hover:text-white hover:bg-white/10 transition-all rounded-sm ml-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Scrollable Area -->
+                <div class="flex-grow overflow-auto p-4 md:p-12 bg-[#080808] scrollbar-hide border-x border-white/10 relative">
+                    <div id="profile-document-container" 
+                         class="space-y-16 transition-all duration-300 ease-out origin-top mx-auto"
+                         :style="`transform: scale(${zoomLevel}); width: fit-content; margin-bottom: ${(zoomLevel - 1) * 100}%`"
+                    >
+                        <!-- PAGE 1: CORE IDENTITY -->
+                        <div id="profile-page-1" class="bg-white w-[210mm] mx-auto p-[10mm] shadow-2xl relative overflow-hidden text-japanese-black aspect-[210/297] font-serif text-[9px] leading-tight flex flex-col">
+                            
+                            <!-- Outer White Margin is inherent in the padding/inset -->
+                            
+                            <!-- Sci-Fi Gold Frame (Middle Layer) -->
+                            <div class="absolute inset-4 border-2 border-[#D4AF37] opacity-40 pointer-events-none z-0"></div>
+                            <div class="absolute inset-2 border border-[#D4AF37] opacity-10 pointer-events-none z-0"></div>
+                            
+                            <!-- Sci-Fi Corner Brackets (Gold) -->
+                            <div class="absolute top-6 left-6 w-12 h-12 border-t-4 border-l-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute top-6 right-6 w-12 h-12 border-t-4 border-r-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute bottom-6 left-6 w-12 h-12 border-b-4 border-l-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute bottom-6 right-6 w-12 h-12 border-b-4 border-r-4 border-[#D4AF37] z-10"></div>
+
+                            <!-- Technical Side Markers -->
+                            <div class="absolute top-1/2 left-4 -translate-y-1/2 w-1 h-32 bg-[#D4AF37] opacity-40 z-10"></div>
+                            <div class="absolute top-1/2 right-4 -translate-y-1/2 w-1 h-32 bg-[#D4AF37] opacity-40 z-10"></div>
+
+                            <!-- Logo Watermark -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-10">
+                                <img src="{{ asset('images/logo.png') }}" class="w-2/3 grayscale brightness-50">
+                            </div>
+                            
+                            <div class="relative z-20 flex-grow flex flex-col px-8 pt-8 pb-32">
+                                <!-- Technical Metadata Header -->
+
+                            <!-- Watermark REMOVED as requested -->
+
+                            <!-- Technical Metadata Header -->
+                            <div class="flex justify-between items-end mb-4 border-b-2 border-japanese-black pb-2 relative z-10 shrink-0">
+                                <div class="flex items-center space-x-6">
+                                    <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 grayscale brightness-0">
+                                    <div class="flex space-x-12">
+                                        <div>
+                                            <span class="text-[7px] text-gray-400 block uppercase" x-text="t('label_report_no')"></span>
+                                            <span class="font-mono font-bold">04704 - {{ date('Ymd') }}</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[7px] text-gray-400 block uppercase" x-text="t('label_reg_id')"></span>
+                                            <span class="font-mono font-bold">3411023031209220</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <h1 class="text-2xl font-black tracking-tight"><span x-text="t('label_individual_profile')"></span></h1>
+                                </div>
+                            </div>
+
+                            <!-- Main Grid Table -->
+                            <div class="border-2 border-japanese-black relative z-10">
+                                <!-- Row 1 -->
+                                <div class="grid grid-cols-12 border-b-2 border-japanese-black shrink-0">
+                                    <div class="col-span-3 border-r-2 border-japanese-black p-1.5">
+                                        <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_recovery_id')"></span>
+                                        <span class="font-bold">GILANG-D21D2B</span>
+                                    </div>
+                                    <div class="col-span-3 border-r-2 border-japanese-black p-1.5">
+                                        <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_reg_date')"></span>
+                                        <span class="font-bold">2026.05.11</span>
+                                    </div>
+                                    <div class="col-span-3 border-r-2 border-japanese-black p-1.5">
+                                        <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_initial_clearance')"></span>
+                                        <span class="font-bold">2023.03</span>
+                                    </div>
+                                    <div class="col-span-3 p-1.5">
+                                        <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_approval_code')"></span>
+                                        <span class="font-bold font-mono">SKE - 1234</span>
+                                    </div>
+                                </div>
+
+                                <!-- Row 2: Owner Data -->
+                                <div class="grid grid-cols-12 border-b-2 border-japanese-black h-56 shrink-0">
+                                    <div class="col-span-3 border-r-2 border-japanese-black relative overflow-hidden bg-gray-100">
+                                        <img src="{{ asset('images/about_jp.jpg') }}" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.src='{{ asset('images/logo.png') }}'">
+                                        <!-- Identification Badge -->
+                                        <div class="absolute top-0 left-0 w-8 h-8 bg-white border-r-2 border-b-2 border-japanese-black flex items-center justify-center z-10">
+                                            <div class="w-4 h-4 bg-japanese-red rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-9 flex flex-col">
+                                        <div class="grid grid-cols-2 flex-grow border-b-2 border-japanese-black">
+                                            <div class="border-r-2 border-japanese-black p-2 bg-gray-50/30">
+                                                <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_owner_name')"></span>
+                                                <span class="text-2xl font-black uppercase mt-1 block tracking-tighter">Gilang Yoga Pratama</span>
+                                            </div>
+                                            <div class="p-2">
+                                                <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_designation')"></span>
+                                                <span class="text-lg font-black uppercase mt-1 block text-japanese-red tracking-tight" x-text="t('hero_title') + ' ' + t('hero_subtitle')"></span>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 flex-grow">
+                                            <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_address')"></span>
+                                            <span class="text-[10px] font-bold block mt-1 uppercase" x-text="t('label_address_val')"></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Row 3: Biography -->
+                                <div class="border-b-2 border-japanese-black p-2 bg-gray-50/20 shrink-0">
+                                    <span class="text-[7px] text-japanese-red block font-bold uppercase mb-1" x-text="t('label_bio')"></span>
+                                    <p class="text-[10px] leading-relaxed text-justify font-medium italic opacity-90" x-text="t('about_p2').substring(0, 550) + '...'"></p>
+                                </div>
+
+                                <!-- Skills Matrix -->
+                                <div class="border-b-2 border-japanese-black shrink-0">
+                                    <div class="bg-gray-100 p-1.5 border-b-2 border-japanese-black">
+                                        <span class="text-[9px] font-black tracking-widest uppercase ml-2" x-text="t('label_skills')"></span>
+                                    </div>
+                                    <div class="grid grid-cols-3 bg-gray-50/30">
+                                        @foreach(['skill_h1', 'skill_h2', 'skill_h3', 'skill_h4', 'skill_h5', 'skill_h6'] as $skill)
+                                        <div class="border-r border-b border-japanese-black/20 p-2 flex justify-between items-center last:border-r-0 min-h-[32px]">
+                                            <span class="text-[9px] font-bold uppercase leading-tight pr-1" x-text="t('{{ $skill }}')"></span>
+                                            <span class="text-[8px] font-mono text-japanese-red font-black shrink-0">OK</span>
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                <!-- Row 5: Experience (Flexible to fill space) -->
+                                <div class="flex-grow flex flex-col">
+                                    <div class="bg-japanese-black text-white p-1.5 flex justify-between items-center shrink-0">
+                                        <span class="text-[8px] font-black tracking-[0.2em] uppercase" x-text="t('label_exp')"></span>
+                                        <span class="text-[6px] font-mono opacity-50" x-text="t('label_record')"></span>
+                                    </div>
+                                    <div class="flex-grow">
+                                        @foreach($experiences->take(3) as $exp)
+                                        <div class="border-b border-japanese-black/10 p-3 flex items-start space-x-6 last:border-b-0">
+                                            <div class="shrink-0 w-28">
+                                                <span class="text-[6px] text-gray-400 block uppercase" x-text="t('label_period')"></span>
+                                                <span class="text-[9px] font-mono font-bold">{{ \Carbon\Carbon::parse($exp->start_date)->format('Y.m') }} — {{ $exp->end_date ? \Carbon\Carbon::parse($exp->end_date)->format('Y.m') : 'PRES' }}</span>
+                                            </div>
+                                            <div class="flex-grow">
+                                                <div class="flex justify-between items-baseline mb-1">
+                                                    <h4 class="text-[11px] font-black uppercase tracking-tight" x-text="parseT({{ Js::from($exp->getTranslations('company')) }})"></h4>
+                                                    <span class="text-[9px] text-japanese-red font-bold uppercase tracking-widest" x-text="parseT({{ Js::from($exp->getTranslations('position')) }})"></span>
+                                                </div>
+                                                <p class="text-[9px] leading-relaxed text-gray-600 font-medium" x-text="parseT({{ Js::from($exp->getTranslations('description')) }})"></p>
+                                            </div>
+                                        </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                <!-- Row 6: Certs & Awards -->
+                                <div class="grid grid-cols-12 border-t-2 border-japanese-black shrink-0">
+                                    <div class="col-span-6 border-r-2 border-japanese-black flex flex-col">
+                                        <div class="border-b border-japanese-black p-1.5 bg-gray-100">
+                                            <span class="text-[8px] font-black uppercase tracking-widest" x-text="t('label_certs')"></span>
+                                        </div>
+                                        <div class="p-2 space-y-1.5">
+                                            @foreach(['cert_1', 'cert_2', 'cert_3', 'cert_4'] as $c)
+                                            <div class="flex justify-between items-start text-[8px] border-b border-gray-50 pb-1">
+                                                <span class="font-bold uppercase leading-tight pr-2" x-text="t('{{ $c }}_title')"></span>
+                                                <div class="w-1.5 h-1.5 bg-japanese-red mt-1 shrink-0"></div>
+                                            </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                    <div class="col-span-6 flex flex-col">
+                                        <div class="border-b border-japanese-black p-1.5 bg-gray-100">
+                                            <span class="text-[8px] font-black uppercase tracking-widest" x-text="t('label_achievements')"></span>
+                                        </div>
+                                        <div class="p-2 space-y-2">
+                                            <div class="text-[8px] border-b border-gray-50 pb-1">
+                                                <p class="font-black uppercase leading-tight" x-text="t('award_1')"></p>
+                                                <p class="text-[7px] text-japanese-red font-mono mt-0.5" x-text="t('award_1_sub')"></p>
+                                            </div>
+                                            <div class="text-[8px] border-b border-gray-50 pb-1">
+                                                <p class="font-black uppercase leading-tight" x-text="t('award_2')"></p>
+                                                <p class="text-[7px] text-japanese-red font-mono mt-0.5" x-text="t('award_2_sub')"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Formal Footer -->
+                            <div class="mt-6 grid grid-cols-12 items-end relative z-10">
+                                <div class="col-span-4">
+                                    <div class="flex items-center space-x-3 mb-3 grayscale opacity-70">
+                                        <div class="w-10 h-10 bg-black flex items-center justify-center p-1">
+                                            <div class="w-full h-full border border-white flex flex-wrap content-start">
+                                                @for($i=0; $i<16; $i++) <div class="w-1/4 h-1/4 border-[0.5px] border-white/20"></div> @endfor
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="text-[6px] font-mono leading-none" x-text="t('label_scan')"></span>
+                                            <span class="text-[8px] font-black mt-1" x-text="t('label_node')"></span>
+                                        </div>
+                                    </div>
+                                    <div class="font-mono text-[7px] text-gray-400 uppercase tracking-tighter leading-tight">
+                                        <span x-text="t('label_checksum')"></span>: {{ strtoupper(bin2hex(random_bytes(8))) }}<br>
+                                        <span x-text="t('label_timestamp')"></span>: {{ date('Y.m.d_H:i:s') }}
+                                    </div>
+                                </div>
+                                <div class="col-span-4 text-center px-2">
+                                    <p class="text-[7px] leading-tight text-gray-400 mb-4 px-4 italic" x-text="t('label_disclaimer')">
+                                    </p>
+                                    <div class="flex flex-col items-center">
+                                        <img src="{{ asset('images/logo.png') }}" class="w-10 h-10 grayscale opacity-30 mb-1">
+                                        <span class="text-[9px] font-black tracking-[0.3em] uppercase opacity-60" x-text="t('label_ministry')"></span>
+                                    </div>
+                                </div>
+                                <div class="col-span-4 flex flex-col items-end">
+                                    <!-- Square Hanko Seal (Safe Sizing for Export) -->
+                                    <div class="w-20 h-20 border-4 border-japanese-red flex items-center justify-center p-3 bg-white shadow-sm mb-2 mr-2">
+                                        <div class="w-full h-full border-2 border-japanese-red flex flex-col items-center justify-center font-black text-xl text-japanese-red leading-none text-center font-serif">
+                                            <span>輝</span>
+                                            <span class="mt-0.5">朗</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-right border-t-2 border-japanese-black pt-1 w-full">
+                                        <span class="text-[7px] font-mono block text-gray-400 uppercase" x-text="t('label_auth_signature')"></span>
+                                        <span class="text-[11px] font-black uppercase tracking-widest block mt-1">/ G.Y_PRATAMA /</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        <!-- PAGE 2: ASSET ANNEX -->
+                        <div id="profile-page-2" class="bg-white w-[210mm] mx-auto p-[10mm] shadow-2xl relative overflow-hidden text-japanese-black aspect-[210/297] font-serif text-[9px] leading-tight flex flex-col">
+                            
+                            <!-- Sci-Fi Gold Frame (Middle Layer) -->
+                            <div class="absolute inset-4 border-2 border-[#D4AF37] opacity-40 pointer-events-none z-0"></div>
+                            <div class="absolute inset-2 border border-[#D4AF37] opacity-10 pointer-events-none z-0"></div>
+                            
+                            <!-- Sci-Fi Corner Brackets (Gold) -->
+                            <div class="absolute top-6 left-6 w-12 h-12 border-t-4 border-l-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute top-6 right-6 w-12 h-12 border-t-4 border-r-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute bottom-6 left-6 w-12 h-12 border-b-4 border-l-4 border-[#D4AF37] z-10"></div>
+                            <div class="absolute bottom-6 right-6 w-12 h-12 border-b-4 border-r-4 border-[#D4AF37] z-10"></div>
+
+                            <!-- Logo Watermark -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-10">
+                                <img src="{{ asset('images/logo.png') }}" class="w-2/3 grayscale brightness-50">
+                            </div>
+                            
+                            <div class="relative z-20 flex-grow flex flex-col px-8 pt-8 pb-32">
+                                <div class="flex justify-between items-center mb-6 border-b-4 border-japanese-black pb-2 shrink-0">
+                                    <h2 class="text-2xl font-black uppercase tracking-widest" x-text="t('label_projects')"></h2>
+                                    <span class="text-[10px] font-mono text-japanese-red font-black" x-text="t('label_annex') + ' // ' + t('label_project_assets')"></span>
+                                </div>
+
+                            <div class="grid grid-cols-2 border-2 border-japanese-black relative z-10 flex-grow content-start">
+                                @foreach($projects as $project)
+                                <div class="border-b border-r border-japanese-black/20 p-3 flex flex-col justify-center group bg-gray-50/10 last:border-b-0">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <div class="flex items-center space-x-6">
+                                            <span class="text-[10px] font-mono text-japanese-red font-bold">#{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                            <div>
+                                                <h4 class="text-[11px] font-black uppercase leading-tight" x-text="parseT({{ Js::from($project->getTranslations('title')) }})"></h4>
+                                                <p class="text-[8px] font-mono text-gray-400 uppercase mt-1" x-text="parseT({{ Js::from($project->getTranslations('category')) }})"></p>
+                                            </div>
+                                        </div>
+                                        <div class="w-4 h-4 border border-japanese-black flex items-center justify-center bg-white transform rotate-45">
+                                            <div class="w-2 h-2 bg-japanese-black"></div>
+                                        </div>
+                                    </div>
+                                    <div class="pl-14 mt-1">
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-[7px] font-mono text-gray-400">URL:</span>
+                                            @if($project->link)
+                                            <a href="{{ $project->link }}" target="_blank" class="text-[9px] font-mono text-japanese-red hover:underline break-all font-bold">
+                                                {{ str_replace(['http://', 'https://', 'www.'], '', $project->link) }}
+                                            </a>
+                                            @else
+                                            <span class="text-[8px] font-mono text-gray-300 italic uppercase" x-text="t('label_pending')"></span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+
+                            <div class="mt-8 grid grid-cols-12 items-end relative z-10 shrink-0">
+                                <div class="col-span-8">
+                                    <div class="bg-gray-100 p-6 border-l-8 border-japanese-black border-2 border-japanese-black">
+                                        <h3 class="text-[11px] font-black uppercase mb-3 tracking-widest text-japanese-red" x-text="t('label_footnote')"></h3>
+                                        <p class="text-[10px] leading-relaxed text-gray-600 font-medium text-justify" x-text="t('label_footnote_text')">
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 flex justify-between items-end border-t border-japanese-black/20 pt-4">
+                                        <div class="font-mono text-[9px] uppercase tracking-widest"><span x-text="t('label_doc_ref')"></span>: G-PRATAMA-{{ date('Y') }}</div>
+                                        <div class="text-right">
+                                            <p class="text-[11px] font-black tracking-[0.5em] text-japanese-red" x-text="t('label_status') + ': VERIFIED'"></p>
+                                            <p class="text-[9px] font-mono mt-1 opacity-50"><span x-text="t('label_ministry')"></span> &copy; {{ date('Y') }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-span-4 flex flex-col items-end">
+                                    <!-- Square Hanko Seal on Page 2 (Safe Sizing) -->
+                                    <div class="w-16 h-16 border-4 border-japanese-red flex items-center justify-center p-2.5 bg-white shadow-sm mb-1 mr-2">
+                                        <div class="w-full h-full border-2 border-japanese-red flex flex-col items-center justify-center font-black text-base text-japanese-red leading-none text-center font-serif">
+                                            <span>輝</span>
+                                            <span class="mt-0.5">朗</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-[7px] font-mono text-gray-400 uppercase pr-2" x-text="t('label_auth_signature')"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Modal Footer -->
+                <div class="bg-[#111111] px-6 py-4 border border-white/10 rounded-b-sm flex justify-between items-center shrink-0">
+                    <span class="text-white/20 font-mono text-[8px] tracking-[1em] uppercase">SYSTEM_STABLE // DATA_PROTECTED</span>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-1.5 h-1.5 bg-cyber-green rounded-full shadow-[0_0_8px_#00FF41]"></div>
+                        <span class="text-cyber-green font-mono text-[8px] tracking-widest uppercase">ENCRYPTION_ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    </div>
+    <script>
+        async function downloadProfilePNG() {
+            const page1 = document.getElementById('profile-page-1');
+            const page2 = document.getElementById('profile-page-2');
+            
+            const options = {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: '#FFFFFF',
+                logging: false,
+            };
+
+            const canvas1 = await html2canvas(page1, options);
+            const link1 = document.createElement('a');
+            link1.download = `GILANG_YOGA_IDENTITY_P01.png`;
+            link1.href = canvas1.toDataURL('image/png', 1.0);
+            link1.click();
+
+            const canvas2 = await html2canvas(page2, options);
+            const link2 = document.createElement('a');
+            link2.download = `GILANG_YOGA_IDENTITY_P02.png`;
+            link2.href = canvas2.toDataURL('image/png', 1.0);
+            link2.click();
+        }
+
+        async function downloadProfilePDF() {
+            const { jsPDF } = window.jspdf;
+            const page1 = document.getElementById('profile-page-1');
+            const page2 = document.getElementById('profile-page-2');
+            
+            const options = {
+                scale: 3,
+                useCORS: true,
+                backgroundColor: '#FFFFFF',
+                logging: false,
+            };
+
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgWidth = 210;
+            const imgHeight = 297;
+
+            const canvas1 = await html2canvas(page1, options);
+            const imgData1 = canvas1.toDataURL('image/jpeg', 0.95);
+            pdf.addImage(imgData1, 'JPEG', 0, 0, imgWidth, imgHeight);
+
+            pdf.addPage();
+            const canvas2 = await html2canvas(page2, options);
+            const imgData2 = canvas2.toDataURL('image/jpeg', 0.95);
+            pdf.addImage(imgData2, 'JPEG', 0, 0, imgWidth, imgHeight);
+
+            pdf.save(`GILANG_YOGA_IDENTITY_REPORT.pdf`);
+        }
+    </script>
 @endsection
