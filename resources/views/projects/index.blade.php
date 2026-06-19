@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="pt-40 pb-32 bg-[#F8F8F8]">
+    <div id="projects-container" class="pt-40 pb-32 bg-[#F8F8F8]">
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8" data-aos="fade-up">
                 <div>
@@ -25,7 +25,7 @@
                         <span class="text-japanese-red font-mono text-[10px] uppercase tracking-widest mb-1 block" x-text="parseT({{ Js::from($project->getTranslations('category')) }})">{{ $project->category }}</span>
                         <h3 class="text-2xl font-black uppercase tracking-tighter mb-4" x-text="parseT({{ Js::from($project->getTranslations('title')) }})">{{ $project->title }}</h3>
                         <p class="text-gray-500 text-sm line-clamp-2 mb-6" x-text="parseT({{ Js::from($project->getTranslations('description')) }})">{{ $project->description }}</p>
-                        <a href="{{ $project->link }}" target="_blank" class="text-xs font-black uppercase tracking-widest border-b-2 border-japanese-black hover:border-japanese-red transition-all inline-block pb-1" x-text="t('projects_view')"></a>
+                        <a href="{{ $project->link }}" target="_blank" class="text-xs font-black uppercase tracking-widest border-b-2 border-japanese-black hover:border-japanese-red transition-all inline-block pb-1 project-view-link" x-text="t('projects_view')"></a>
                     </div>
                 </div>
                 @endforeach

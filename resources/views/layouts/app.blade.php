@@ -34,7 +34,143 @@
     
     <style>
         [x-cloak] { display: none !important; }
-        
+
+        /* ======================================
+           DARK MODE CSS VARIABLES
+        ====================================== */
+        :root {
+            --dm-bg-primary: #F8F8F8;
+            --dm-bg-secondary: #ffffff;
+            --dm-bg-card: #ffffff;
+            --dm-text-primary: #1A1A1A;
+            --dm-text-muted: rgba(0,0,0,0.4);
+            --dm-border: rgba(0,0,0,0.1);
+            --dm-border-light: #e5e7eb;
+            --dm-nav-bg: rgba(255,255,255,0.95);
+            color-scheme: light;
+        }
+
+        html.dark {
+            --dm-bg-primary: #0A0A0A;
+            --dm-bg-secondary: #111111;
+            --dm-bg-card: #181818;
+            --dm-text-primary: #EEEEEE;
+            --dm-text-muted: rgba(255,255,255,0.35);
+            --dm-border: rgba(255,255,255,0.08);
+            --dm-border-light: rgba(255,255,255,0.07);
+            --dm-nav-bg: rgba(10,10,10,0.97);
+            color-scheme: dark;
+        }
+
+        /* Smooth transition for dark mode */
+        *, *::before, *::after {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+        }
+        /* Exclude animations from transition override */
+        .scanning-line, .loading-bar, [data-aos] { transition: none; }
+        [data-aos] { transition: opacity 0.8s ease, transform 0.8s ease !important; }
+
+        /* ======================================
+           DARK MODE GLOBAL OVERRIDES
+        ====================================== */
+        html.dark body { background-color: var(--dm-bg-primary); color: var(--dm-text-primary); }
+
+        /* Navbar */
+        html.dark header { border-color: rgba(255,255,255,0.05) !important; }
+        html.dark header.bg-white\/95, html.dark header[style] { background-color: var(--dm-nav-bg) !important; }
+        html.dark header a { color: var(--dm-text-primary); }
+        html.dark header .border-gray-200 { border-color: rgba(255,255,255,0.08) !important; }
+        html.dark header .text-gray-400 { color: rgba(255,255,255,0.3) !important; }
+        html.dark header svg { color: inherit; }
+
+        /* Mobile Menu */
+        html.dark .fixed.bg-white { background-color: #0F0F0F !important; color: var(--dm-text-primary); }
+        html.dark .fixed.bg-white .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+        html.dark .fixed.bg-white a { color: var(--dm-text-primary); }
+        html.dark .fixed.bg-white .text-gray-400 { color: rgba(255,255,255,0.3) !important; }
+
+        /* Sections */
+        html.dark section { background-color: var(--dm-bg-primary) !important; }
+        html.dark section.bg-white { background-color: var(--dm-bg-secondary) !important; }
+        html.dark section.border-t,
+        html.dark section.border-y,
+        html.dark section.border-gray-100 { border-color: rgba(255,255,255,0.05) !important; }
+
+        /* Cards / Containers */
+        html.dark .bg-white { background-color: var(--dm-bg-card) !important; }
+        html.dark .bg-gray-50, html.dark .bg-gray-50\/50 { background-color: #111111 !important; }
+        html.dark [class*="bg-\[#F8F8F8\]"] { background-color: var(--dm-bg-primary) !important; }
+        html.dark [class*="bg-white\/5"] { background-color: rgba(255,255,255,0.05) !important; }
+
+        /* Text overrides */
+        html.dark .text-japanese-black { color: var(--dm-text-primary) !important; }
+        html.dark .text-gray-500 { color: #9ca3af !important; }
+        html.dark .text-gray-400 { color: #6b7280 !important; }
+        html.dark .text-gray-600 { color: #6b7280 !important; }
+        html.dark h1, html.dark h2, html.dark h3, html.dark h4 { color: var(--dm-text-primary); }
+        html.dark p { color: #9ca3af; }
+
+        /* Borders */
+        html.dark .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+        html.dark .border-gray-200 { border-color: rgba(255,255,255,0.08) !important; }
+        html.dark .border-gray-200\/50 { border-color: rgba(255,255,255,0.05) !important; }
+        html.dark .tech-border { border-color: rgba(255,255,255,0.08) !important; }
+        html.dark .bg-gray-100 { background-color: rgba(255,255,255,0.05) !important; }
+
+        /* Data readout in dark mode */
+        html.dark .data-readout { color: rgba(255,255,255,0.35) !important; }
+
+        /* Experience section */
+        html.dark .before\:bg-gray-200::before { background-color: rgba(255,255,255,0.08) !important; }
+
+        /* Skill cards hover */
+        html.dark .hover\:bg-japanese-black:hover { background-color: #000000 !important; }
+
+        /* Cert cards */
+        html.dark .border-gray-100.bg-white { background-color: var(--dm-bg-card) !important; border-color: rgba(255,255,255,0.07) !important; }
+        html.dark .hover\:border-japanese-red:hover { border-color: #E60012 !important; }
+
+        /* Quote section */
+        html.dark .text-japanese-black { color: var(--dm-text-primary) !important; }
+
+        /* Skills section hard skills cards */
+        html.dark .bg-white.p-10.tech-border span { color: var(--dm-text-primary); }
+
+        /* Contact form */
+        html.dark .border-b.border-white\/20 { border-color: rgba(255,255,255,0.15) !important; }
+
+        /* Education section */
+        html.dark .bg-gray-50\/50 { background-color: rgba(255,255,255,0.03) !important; }
+
+        /* Dark mode toggle button */
+        .dark-toggle {
+            width: 42px; height: 24px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(0,0,0,0.15);
+            background: #e5e7eb;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        .dark-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: #1A1A1A;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        html.dark .dark-toggle {
+            background: #E60012;
+            border-color: #E60012;
+        }
+        html.dark .dark-toggle::after {
+            transform: translateX(18px);
+            background: #ffffff;
+        }
+
         .tech-border {
             position: relative;
             border: 1px solid rgba(0,0,0,0.1);
@@ -110,6 +246,91 @@
             0% { transform: translateY(-100%); }
             100% { transform: translateY(100%); }
         }
+
+        /* Scrollbar dark mode */
+        html.dark ::-webkit-scrollbar { background: #111111; }
+        html.dark ::-webkit-scrollbar-thumb { background: #333333; }
+        html.dark ::-webkit-scrollbar-thumb:hover { background: #E60012; }
+
+        /* ======================================
+           EXTRA DARK MODE SECTION OVERRIDES
+        ====================================== */
+        /* Hero section bg-[#F8F8F8] */
+        html.dark .min-h-screen.bg-\[\#F8F8F8\] { background-color: #0A0A0A !important; }
+        html.dark .relative.min-h-screen { background-color: #0A0A0A !important; }
+
+        /* Work/projects section bg-white */
+        html.dark #work { background-color: #0F0F0F !important; }
+        html.dark #about { background-color: #111111 !important; }
+        html.dark #experience { background-color: #0F0F0F !important; }
+        html.dark #education { background-color: #0A0A0A !important; }
+        html.dark #contact { background-color: #000000 !important; }
+
+        /* Education left accent */
+        html.dark .w-2.md\:w-3.bg-japanese-red { background-color: #E60012 !important; }
+
+        /* Profile document (keep white for print appearance) */
+        html.dark #profile-page-1,
+        html.dark #profile-page-2 {
+            background-color: #1a1a1a !important;
+            color: #eeeeee !important;
+        }
+        html.dark #profile-document-container .bg-white {
+            background-color: #1a1a1a !important;
+        }
+
+        /* System Profile Modal bg */
+        html.dark .bg-\[\#111111\] { background-color: #080808 !important; }
+        html.dark .bg-\[\#080808\] { background-color: #040404 !important; }
+
+        /* Contact section stays dark, override only the form card */
+        html.dark #contact .bg-white\/5 { background-color: rgba(255,255,255,0.04) !important; }
+
+        /* Kanji background text */
+        html.dark .opacity-\[0\.02\] span { color: #ffffff !important; }
+        html.dark .opacity-\[0\.03\] span { color: #ffffff !important; }
+
+        /* Project cards hover state */
+        html.dark .bg-gray-50\/50.hover\:bg-white:hover { background-color: #1e1e1e !important; }
+        html.dark .group.cursor-pointer.tech-border.p-4 { background-color: #141414 !important; }
+        html.dark .group.cursor-pointer.tech-border.p-4:hover { background-color: #1e1e1e !important; }
+
+        /* Experience timeline line */
+        html.dark .before\:bg-gray-200 { --tw-before-bg-color: rgba(255,255,255,0.08); }
+
+        /* Pill tag borders */
+        html.dark .border-japanese-black { border-color: rgba(255,255,255,0.3) !important; }
+        html.dark .border-japanese-black.hover\:bg-japanese-black:hover { border-color: rgba(255,255,255,0.1) !important; }
+
+        /* Footer is already dark, keep it */
+        html.dark footer.bg-japanese-black { background-color: #000000 !important; }
+
+        /* Resume modal */
+        html.dark .bg-\[\#0A0A0A\]\/95 { background-color: rgba(10,10,10,0.97) !important; }
+
+        /* Mobile menu background */
+        html.dark .inset-0.z-\[100\].bg-white { background-color: #0F0F0F !important; }
+
+        /* Projects page */
+        html.dark #projects-container { background-color: #0A0A0A !important; }
+        html.dark #projects-container h1,
+        html.dark #projects-container h3 { color: #EEEEEE !important; }
+        html.dark .project-view-link { 
+            color: #EEEEEE !important; 
+            border-color: rgba(255,255,255,0.4) !important; 
+        }
+        html.dark .project-view-link:hover { border-color: #E60012 !important; }
+
+        /* Skills section (no ID) - override via bg class */
+        html.dark .py-32.bg-\[\#F8F8F8\] { background-color: #0A0A0A !important; }
+        html.dark .py-32.bg-white { background-color: #0F0F0F !important; }
+
+        /* Experience timeline vertical line */
+        html.dark .before\:bg-gray-200::before { background-color: rgba(255,255,255,0.08) !important; }
+
+        /* Smooth navbar logo text */
+        html.dark header .text-japanese-black,
+        html.dark header a.text-japanese-black { color: #EEEEEE !important; }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" 
@@ -124,7 +345,19 @@
         showProfile: false,
         showResumeOptions: false,
         zoomLevel: 1,
+        darkMode: false,
         init() {
+            // Dark mode init from localStorage
+            this.darkMode = localStorage.getItem('darkMode') === 'true';
+            if (this.darkMode) document.documentElement.classList.add('dark');
+            this.$watch('darkMode', val => {
+                localStorage.setItem('darkMode', val);
+                if (val) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            });
             let interval = setInterval(() => {
                 this.progress += Math.floor(Math.random() * 5) + 2;
                 if (this.progress >= 25) this.step = 1;
@@ -569,7 +802,12 @@
     <div x-show="!loading" x-cloak x-transition:enter="transition ease-out duration-1000" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
         <div id="app">
             <!-- Header / Navigation -->
-            <header :class="{ 'bg-white/95 backdrop-blur-md py-4': scrolled, 'bg-transparent py-8': !scrolled }" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 border-b border-gray-100/50">
+            <header :class="{ 
+                    'py-4 border-b border-gray-100/50': scrolled, 
+                    'bg-transparent py-8': !scrolled,
+                    'bg-[#0A0A0A]/95 backdrop-blur-md': scrolled && darkMode,
+                    'bg-white/95 backdrop-blur-md': scrolled && !darkMode
+                }" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
                 <div class="container mx-auto px-6 flex justify-between items-center">
                     <div class="flex items-center space-x-8">
                         <a href="/" class="text-2xl font-black tracking-tighter uppercase flex items-center">
@@ -601,6 +839,12 @@
                                 <span class="mr-2 opacity-30 text-[8px] group-hover:opacity-100">03</span><span x-text="t('nav_contact')">CONTACT</span>
                             </a>
                         </nav>
+
+                        <!-- Dark Mode Toggle (Desktop) -->
+                        <div class="hidden lg:flex items-center space-x-3 border-l border-gray-200 pl-8">
+                            <span class="font-mono text-[8px] tracking-widest uppercase" :class="darkMode ? 'text-japanese-red' : 'text-gray-400'" x-text="darkMode ? 'DARK' : 'LITE'"></span>
+                            <button @click="darkMode = !darkMode" class="dark-toggle" :aria-label="darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"></button>
+                        </div>
 
                         <!-- Social Icons -->
                         <div class="hidden lg:flex items-center space-x-4 border-l border-gray-200 pl-8">
@@ -654,7 +898,7 @@
 
                 <div class="mt-auto pt-12 border-t border-gray-100">
                     <p class="text-[10px] font-mono uppercase tracking-[0.4em] text-gray-400 mb-6">SELECT_LANGUAGE</p>
-                    <div class="flex space-x-6">
+                    <div class="flex space-x-6 mb-8">
                         <template x-for="lang in ['EN', 'ID', 'JP']">
                             <button 
                                 @click="$dispatch('change-lang', lang); mobileMenuOpen = false"
@@ -663,6 +907,12 @@
                                 x-text="lang"
                             ></button>
                         </template>
+                    </div>
+                    <!-- Dark Mode Toggle (Mobile) -->
+                    <div class="flex items-center space-x-4">
+                        <span class="font-mono text-[10px] tracking-widest uppercase text-gray-400">DISPLAY_MODE</span>
+                        <button @click="darkMode = !darkMode" class="dark-toggle"></button>
+                        <span class="font-mono text-[9px] tracking-widest uppercase" :class="darkMode ? 'text-japanese-red' : 'text-gray-400'" x-text="darkMode ? 'DARK_MODE' : 'LITE_MODE'"></span>
                     </div>
                 </div>
             </div>
