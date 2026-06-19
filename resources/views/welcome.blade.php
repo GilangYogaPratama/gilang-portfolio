@@ -390,7 +390,7 @@
                             <h3 class="text-3xl font-black uppercase tracking-tighter" x-text="parseT({{ Js::from($project->getTranslations('title')) }})">{{ $project->title }}</h3>
                             <p class="text-gray-500 text-xs mt-3 line-clamp-2 font-medium leading-relaxed" x-text="parseT({{ Js::from($project->getTranslations('description')) }})">{{ $project->description }}</p>
                         </div>
-                        <a href="{{ $project->project_url }}" target="_blank" class="w-12 h-12 flex items-center justify-center border border-gray-200 group-hover:border-japanese-red group-hover:text-japanese-red transition-all">
+                        <a href="{{ $project->link }}" target="_blank" class="w-12 h-12 flex items-center justify-center border border-gray-200 group-hover:border-japanese-red group-hover:text-japanese-red transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </div>

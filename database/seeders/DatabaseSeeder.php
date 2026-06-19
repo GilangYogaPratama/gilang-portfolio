@@ -20,16 +20,16 @@ class DatabaseSeeder extends Seeder
             'title' => 'Aetheria - FinTech App',
             'category' => 'Mobile App Design',
             'description' => 'A high-end banking experience for modern investors.',
-            'image_path' => 'images/work-1.jpg',
-            'project_url' => '#',
+            'image' => 'images/work-1.jpg',
+            'link' => '#',
         ]);
 
         Project::create([
             'title' => 'Natura - E-commerce',
             'category' => 'Web Design',
             'description' => 'A minimalist shopping experience for sustainable fashion.',
-            'image_path' => 'images/work-2.jpg',
-            'project_url' => '#',
+            'image' => 'images/work-2.jpg',
+            'link' => '#',
         ]);
 
         // Seed Experiences
